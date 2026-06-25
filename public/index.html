@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0c0a10">
+<title>VV OS — वीवी</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg0:#08070b;--bg1:#0e0c13;--bg2:#15131c;--bg3:#1d1a26;--bg4:#262331;--bg5:#302c3d;
+  --border:rgba(201,145,61,0.08);--border2:rgba(201,145,61,0.16);--border3:rgba(201,145,61,0.25);
+  --gold:#c9913d;--gold2:#e8b84b;--gold3:#a67628;--saffron:#e07b2e;
+  --text:#e8e0d4;--text2:#9e9488;--text3:#655e54;
+  --d-fo:#5b8fd9;--d-ri:#9b7be0;--d-bot:#45b8a8;--d-ar:#d4a036;--d-cat:#d46a8e;--d-gym:#c85a4a;--d-sad:#e8c547;
+  --green:#3dba7a;--red:#c85a4a;--amber:#d4a036;
+  --font-h:'Cormorant Garamond',Georgia,serif;
+  --font-b:'Inter',-apple-system,sans-serif;
+  --font-d:'Noto Sans Devanagari',sans-serif;
+  --r:10px;--rs:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;-webkit-text-size-adjust:100%}
+body{background:var(--bg0);color:var(--text);font-family:var(--font-b);min-height:100vh;min-height:100dvh;display:flex;overflow:hidden}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:2px}
+
+/* ═══ SIDEBAR ═══ */
+.sb{width:240px;min-width:240px;background:var(--bg1);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;height:100dvh;z-index:50;transition:transform 0.3s cubic-bezier(.4,0,.2,1)}
+.sb-head{padding:24px 20px 18px;border-bottom:1px solid var(--border)}
+.sb-brand{display:flex;align-items:center;gap:10px}
+.sb-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold3),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:16px;font-weight:600;color:var(--bg0)}
+.sb-title{font-family:var(--font-h);font-size:22px;font-weight:700;color:var(--text);letter-spacing:-0.3px}
+.sb-title span{color:var(--gold)}
+.sb-sub{font-size:10px;color:var(--text3);margin-top:4px;letter-spacing:0.08em;text-transform:uppercase;font-family:var(--font-d)}
+.sb-nav{padding:12px 10px;flex:1;overflow-y:auto}
+.sb-sec{font-size:9px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);padding:14px 10px 5px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--rs);cursor:pointer;font-size:13px;color:var(--text2);border:none;background:none;width:100%;text-align:left;transition:all 0.15s;font-family:var(--font-b)}
+.sb-item:hover{background:var(--bg3);color:var(--text)}
+.sb-item.active{background:linear-gradient(135deg,rgba(201,145,61,0.08),rgba(201,145,61,0.03));color:var(--gold2);border:1px solid var(--border)}
+.sb-icon{width:20px;text-align:center;font-size:14px;flex-shrink:0;opacity:0.7}
+.sb-item.active .sb-icon{opacity:1}
+.sb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sb-badge{background:var(--gold3);color:var(--bg0);font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px;margin-left:auto}
+.sb-foot{padding:14px 20px;border-top:1px solid var(--border)}
+.sb-quote{font-family:var(--font-d);font-size:11px;color:var(--text3);line-height:1.6;font-style:italic}
+.sb-quote-src{font-size:10px;color:var(--text3);margin-top:4px;opacity:0.6}
+
+/* ═══ MOBILE ═══ */
+.mob-bar{display:none;position:fixed;top:0;left:0;right:0;z-index:40;background:var(--bg1);border-bottom:1px solid var(--border);padding:12px 16px;align-items:center;gap:10px}
+.mob-hamburger{width:32px;height:32px;background:none;border:1px solid var(--border);border-radius:var(--rs);color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px}
+.mob-title{font-family:var(--font-h);font-size:17px;font-weight:600;flex:1}
+.mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:45}
+
+@media(max-width:768px){
+  .sb{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);width:280px;min-width:280px}
+  .sb.open{transform:translateX(0)}
+  .mob-bar{display:flex}
+  .mob-overlay.open{display:block}
+  .main{padding-top:56px}
+  .content{padding:16px!important}
+  .stat-row{grid-template-columns:1fr 1fr!important}
+  .g2{grid-template-columns:1fr!important}
+}
+
+/* ═══ MAIN ═══ */
+.main{flex:1;height:100vh;height:100dvh;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{padding:20px 32px;border-bottom:1px solid var(--border);background:var(--bg0);position:sticky;top:0;z-index:10}
+.tb-eyebrow{font-size:10px;color:var(--gold3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;font-weight:600}
+.tb-title{font-family:var(--font-h);font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px}
+.tb-sub{font-size:12px;color:var(--text2);margin-top:2px}
+.tb-actions{display:flex;gap:8px;align-items:center}
+.content{padding:28px 32px;flex:1}
+.panel{display:none}.panel.active{display:block}
+
+/* ═══ BUTTONS ═══ */
+.btn{padding:8px 16px;border-radius:var(--rs);font-size:12.5px;cursor:pointer;border:1px solid var(--border2);background:var(--bg3);color:var(--text);transition:all 0.15s;font-family:var(--font-b);font-weight:500}
+.btn:hover{background:var(--bg4);border-color:var(--border3)}
+.btn-gold{background:linear-gradient(135deg,var(--gold3),var(--gold));border-color:var(--gold3);color:var(--bg0);font-weight:600}
+.btn-gold:hover{background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-ghost{background:none;border:1px solid transparent;color:var(--text2);padding:4px 8px;font-size:11px}.btn-ghost:hover{color:var(--gold2);background:var(--bg3)}
+.btn-icon{width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:var(--rs);background:var(--bg3);border:1px solid var(--border);color:var(--text2);cursor:pointer;font-size:13px;transition:all 0.15s}
+.btn-icon:hover{color:var(--gold2);border-color:var(--border2);background:var(--bg4)}
+
+/* ═══ INPUTS ═══ */
+input[type="text"],textarea,select{background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:var(--rs);padding:10px 14px;font-size:13px;font-family:var(--font-b);outline:none;width:100%;transition:border-color 0.15s,box-shadow 0.15s}
+input:focus,textarea:focus{border-color:var(--gold3);box-shadow:0 0 0 2px rgba(201,145,61,0.08)}
+textarea{resize:vertical;line-height:1.6}
+::placeholder{color:var(--text3)}
+
+/* ═══ CARDS ═══ */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px;transition:border-color 0.15s}
+.card:hover{border-color:var(--border2)}
+.card-t{font-family:var(--font-h);font-size:14px;font-weight:600;color:var(--gold);margin-bottom:14px;letter-spacing:0.02em}
+.card-t-sm{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+
+/* ═══ GRID ═══ */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ═══ STATS ═══ */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;transition:border-color 0.15s}
+.stat:hover{border-color:var(--border2)}
+.stat-v{font-family:var(--font-h);font-size:30px;font-weight:700;color:var(--gold2)}
+.stat-l{font-size:10px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:0.06em}
+
+/* ═══ DOMAIN TABS ═══ */
+.dtabs{display:flex;gap:2px;margin-bottom:20px;background:var(--bg1);border-radius:var(--rs);padding:3px;border:1px solid var(--border)}
+.dtab{flex:1;padding:8px 6px;font-size:12px;font-weight:500;text-align:center;border-radius:4px;cursor:pointer;color:var(--text3);background:none;border:none;font-family:var(--font-b);transition:all 0.15s}
+.dtab.active{background:var(--bg4);color:var(--gold2)}
+.dtab:hover:not(.active){background:var(--bg3);color:var(--text2)}
+.dtab-n{font-size:9px;background:var(--bg5);padding:1px 5px;border-radius:8px;margin-left:3px;color:var(--text3)}
+.dtab.active .dtab-n{background:var(--gold3);color:var(--bg0)}
+.dpanel{display:none}.dpanel.active{display:block}
+
+/* ═══ TARGETS ═══ */
+.tgt-sec{margin-bottom:22px}
+.tgt-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tgt-label{font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.tgt-dot{width:7px;height:7px;border-radius:50%}
+.tl-l .tgt-dot{background:var(--red)}.tl-l{color:var(--red)}
+.tl-m .tgt-dot{background:var(--amber)}.tl-m{color:var(--amber)}
+.tl-n .tgt-dot{background:var(--green)}.tl-n{color:var(--green)}
+.tgt{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:10px 13px;margin-bottom:4px;display:flex;align-items:flex-start;gap:10px;transition:border-color 0.12s}
+.tgt:hover{border-color:var(--border2)}
+.tgt-text{flex:1;font-size:13px;line-height:1.45;outline:none;min-height:18px}
+.tgt-text:empty::before{content:attr(data-ph);color:var(--text3)}
+.x-btn{opacity:0;transition:opacity 0.12s;background:none;border:none;color:var(--text3);cursor:pointer;font-size:13px;padding:2px 4px;border-radius:3px}
+.tgt:hover .x-btn,.task:hover .x-btn,.idea:hover .x-btn,.log-e:hover .x-btn{opacity:1}
+.x-btn:hover{color:var(--red);background:rgba(200,90,74,0.1)}
+.tgt-empty{font-size:12px;color:var(--text3);font-style:italic;padding:6px 0}
+
+/* ═══ TASKS ═══ */
+.task-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.task-lbl{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)}
+.add-row{display:flex;gap:6px;margin-bottom:10px}
+.add-row input{flex:1}
+.add-row select{width:80px;flex-shrink:0;padding:10px 8px}
+.task{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;background:var(--bg3);border-radius:var(--rs);margin-bottom:4px;border:1px solid transparent;transition:all 0.12s}
+.task:hover{border-color:var(--border);background:var(--bg4)}
+.task-ck{width:18px;height:18px;border-radius:50%;border:2px solid var(--border2);flex-shrink:0;cursor:pointer;margin-top:1px;display:flex;align-items:center;justify-content:center;background:none;transition:all 0.2s}
+.task-ck.done{background:var(--green);border-color:var(--green)}
+.task-ck.done::after{content:'';width:4px;height:7px;border:2px solid var(--bg0);border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px)}
+.task-body{flex:1;min-width:0}
+.task-txt{font-size:13px;line-height:1.4}.task-txt.done{text-decoration:line-through;color:var(--text3)}
+.task-meta{display:flex;align-items:center;gap:6px;margin-top:3px}
+.pri{font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:0.04em}
+.pri-p1{background:rgba(200,90,74,0.15);color:#e87a6a}.pri-p2{background:rgba(212,160,54,0.15);color:#e8b84b}.pri-p3{background:rgba(61,186,122,0.12);color:#5dcc96}
+.done-tog{font-size:12px;color:var(--text3);cursor:pointer;background:none;border:none;font-family:var(--font-b);padding:4px 0;margin-top:10px}.done-tog:hover{color:var(--gold)}
+
+/* ═══ IDEAS ═══ */
+.idea{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;background:var(--bg3);border-radius:var(--rs);margin-bottom:5px;border:1px solid transparent;border-left:3px solid var(--gold3);transition:all 0.12s}
+.idea:hover{border-color:var(--border);border-left-color:var(--gold)}
+.idea-body{flex:1}.idea-text{font-size:13px;line-height:1.45}.idea-date{font-size:10px;color:var(--text3);margin-top:3px}
+
+/* ═══ LOG ═══ */
+.log-e{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:14px 16px;margin-bottom:6px;border-left:3px solid var(--gold3);transition:border-color 0.12s}
+.log-e:hover{border-color:var(--border2);border-left-color:var(--gold)}
+.log-date{font-size:10px;color:var(--text3);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.log-text{font-size:13px;line-height:1.6;outline:none;min-height:20px;white-space:pre-wrap}
+.log-text:empty::before{content:'What happened...';color:var(--text3)}
+
+/* ═══ OVERVIEW DOMAIN CARDS ═══ */
+.ov-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:10px;cursor:pointer;transition:all 0.15s}
+.ov-card:hover{border-color:var(--border2);transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.ov-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ov-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ov-name{font-family:var(--font-h);font-size:15px;font-weight:600;flex:1}
+.ov-nums{font-size:11px;color:var(--text2)}
+.ov-tasks{display:flex;flex-direction:column;gap:3px}
+.ov-task{font-size:12px;color:var(--text2);padding:3px 0;display:flex;align-items:center;gap:8px}
+.ov-task::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--text3);flex-shrink:0}
+.ov-empty{font-size:12px;color:var(--text3);font-style:italic}
+
+/* ═══ POMODORO ═══ */
+.pomo{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center;margin-bottom:16px}
+.pomo-time{font-family:var(--font-h);font-size:56px;font-weight:700;color:var(--gold2);letter-spacing:-2px;margin:12px 0}
+.pomo-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px}
+.pomo-btns{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.pomo-mode{display:flex;gap:4px;justify-content:center;margin-bottom:16px}
+.pomo-mode button{padding:5px 14px;font-size:11px;border-radius:20px;border:1px solid var(--border);background:none;color:var(--text3);cursor:pointer;font-family:var(--font-b);transition:all 0.12s}
+.pomo-mode button.active{background:var(--gold3);color:var(--bg0);border-color:var(--gold3);font-weight:600}
+.pomo-shloka{font-family:var(--font-d);font-size:12px;color:var(--text3);margin-top:16px;font-style:italic;line-height:1.6}
+
+/* ═══ EMPTY ═══ */
+.empty{text-align:center;padding:28px;color:var(--text3);font-size:13px}
+.empty-icon{font-size:28px;margin-bottom:8px;opacity:0.5}
+
+/* ═══ DECORATIVE ═══ */
+.vedic-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold3),transparent);margin:20px 0;opacity:0.3}
+.shloka-block{font-family:var(--font-d);font-size:13px;color:var(--text3);text-align:center;padding:16px;line-height:1.8;font-style:italic;opacity:0.7}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--bg4);border:1px solid var(--gold3);color:var(--gold2);padding:10px 18px;border-radius:var(--rs);font-size:12.5px;opacity:0;transform:translateY(8px);transition:all 0.25s;pointer-events:none;z-index:999;font-family:var(--font-b)}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ═══ DAILY INTENTION ═══ */
+.intention{background:linear-gradient(135deg,rgba(201,145,61,0.06),rgba(201,145,61,0.02));border:1px solid var(--border2);border-radius:var(--r);padding:18px 20px;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.intention-icon{font-size:22px;flex-shrink:0}
+.intention-body{flex:1}
+.intention-label{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold3);margin-bottom:4px}
+.intention-text{font-family:var(--font-h);font-size:15px;color:var(--text);outline:none;min-height:22px;line-height:1.5}
+.intention-text:empty::before{content:'Set your intention for today...';color:var(--text3);font-style:italic}
+</style>
+</head>
+<body>
+
+<!-- MOBILE BAR -->
+<div class="mob-bar">
+  <button class="mob-hamburger" onclick="toggleSb()">☰</button>
+  <div class="mob-title">VV<span style="color:var(--gold)">.</span>OS</div>
+  <button class="btn-icon" onclick="go('pomo')" title="Focus timer">◷</button>
+</div>
+<div class="mob-overlay" id="mob-ov" onclick="toggleSb()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sb" id="sidebar">
+  <div class="sb-head">
+    <div class="sb-brand">
+      <div class="sb-mark">वी</div>
+      <div>
+        <div class="sb-title">VV<span>.</span>OS</div>
+        <div class="sb-sub">कर्मयोग ऑपरेटिंग सिस्टम</div>
+      </div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-sec">Command</div>
+    <button class="sb-item active" data-p="dash"><span class="sb-icon">⌂</span>Dashboard</button>
+    <button class="sb-item" data-p="pomo"><span class="sb-icon">◷</span>Focus timer</button>
+
+    <div class="sb-sec">Domains</div>
+    <div id="sb-doms"></div>
+  </nav>
+  <div class="sb-foot">
+    <div class="sb-quote" id="sb-shloka"></div>
+    <div class="sb-quote-src" id="sb-shloka-src"></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ═══ DASHBOARD ═══ -->
+  <div id="p-dash" class="panel active">
+    <div class="topbar">
+      <div>
+        <div class="tb-eyebrow" id="greet-eyebrow"></div>
+        <div class="tb-title" id="greet-title"></div>
+      </div>
+      <div class="tb-actions"><button class="btn btn-gold" onclick="go('pomo')">◷ Focus</button></div>
+    </div>
+    <div class="content">
+      <div class="intention">
+        <div class="intention-icon">🪔</div>
+        <div class="intention-body">
+          <div class="intention-label">Today's Sankalpa (Intention)</div>
+          <div class="intention-text" contenteditable="true" id="sankalpa" onblur="saveSankalpa()"></div>
+        </div>
+      </div>
+      <div class="stat-row" id="d-stats"></div>
+      <div class="g2">
+        <div><div class="card"><div class="card-t">कार्य — Pending across domains</div><div id="d-pending"></div></div></div>
+        <div><div class="card"><div class="card-t">💡 Recent ideas</div><div id="d-ideas"></div></div></div>
+      </div>
+      <div class="vedic-line"></div>
+      <div id="d-domains"></div>
+    </div>
+  </div>
+
+  <!-- ═══ POMODORO ═══ -->
+  <div id="p-pomo" class="panel">
+    <div class="topbar"><div><div class="tb-eyebrow">Focus</div><div class="tb-title">ध्यान — Deep focus timer</div><div class="tb-sub">One task. Full presence. Nothing else exists.</div></div></div>
+    <div class="content" style="max-width:500px;margin:0 auto">
+      <div class="pomo">
+        <div class="pomo-mode">
+          <button class="active" onclick="setPomoMode(25,this)">Focus 25m</button>
+          <button onclick="setPomoMode(50,this)">Deep 50m</button>
+          <button onclick="setPomoMode(5,this)">Break 5m</button>
+          <button onclick="setPomoMode(15,this)">Rest 15m</button>
+        </div>
+        <div class="pomo-label" id="pomo-status">Ready</div>
+        <div class="pomo-time" id="pomo-display">25:00</div>
+        <div class="pomo-btns">
+          <button class="btn btn-gold" id="pomo-start" onclick="pomoToggle()">Start</button>
+          <button class="btn" onclick="pomoReset()">Reset</button>
+        </div>
+        <div class="pomo-shloka">योगः कर्मसु कौशलम्<br><span style="font-family:var(--font-b);font-size:11px;opacity:0.6">Yoga is excellence in action — Gita 2.50</span></div>
+      </div>
+      <div class="card">
+        <div class="card-t">What are you focusing on?</div>
+        <input type="text" id="pomo-task" placeholder="Name the single task for this session...">
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN PANELS (generated) -->
+  <div id="dom-panels"></div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══ DOMAIN CONFIG ═══
+const DOMS=[
+  {id:'fo',name:'FirstOrbit Studios',short:'FirstOrbit',emoji:'🏛',desc:'Digital agency — SCALE IT',color:'var(--d-fo)',hex:'#5b8fd9',sans:'प्रथम-कक्षा'},
+  {id:'ri',name:'Rintel Systems',short:'Rintel',emoji:'🧬',desc:'Pre-seed credit intelligence · Daily bank meetings',color:'var(--d-ri)',hex:'#9b7be0',sans:'ऋणतेल'},
+  {id:'bot',name:'Trading Bot',short:'Bot',emoji:'⚡',desc:'First-Orbit Trader PRO · Test & deploy',color:'var(--d-bot)',hex:'#45b8a8',sans:'यन्त्र'},
+  {id:'ar',name:'Aditya ArthSetu',short:'ArthSetu',emoji:'🔱',desc:'COO',color:'var(--d-ar)',hex:'#d4a036',sans:'अर्थसेतु'},
+  {id:'cat',name:'CAT 2026',short:'CAT',emoji:'📜',desc:'MBA entrance prep',color:'var(--d-cat)',hex:'#d46a8e',sans:'विद्या'},
+  {id:'gym',name:'Gym',short:'Gym',emoji:'🔥',desc:'Body = foundation',color:'var(--d-gym)',hex:'#c85a4a',sans:'देह'},
+  {id:'sad',name:'Serious Sadhana',short:'Sadhana',emoji:'🙏',desc:'Spiritual practice',color:'var(--d-sad)',hex:'#e8c547',sans:'साधना'}
+];
+const DM={};DOMS.forEach(d=>DM[d.id]=d);
+
+// ═══ STATE ═══
+let S={domains:{},sankalpa:'',sankDate:''};
+function freshD(){return{targets:{long:[],mid:[],now:[]},tasks:[],ideas:[],log:[]}}
+
+function load(){
+  const s=localStorage.getItem('vvos_v6');
+  if(s){S=JSON.parse(s);DOMS.forEach(d=>{if(!S.domains[d.id])S.domains[d.id]=freshD();const dd=S.domains[d.id];if(!dd.targets)dd.targets={long:[],mid:[],now:[]};if(!dd.tasks)dd.tasks=[];if(!dd.ideas)dd.ideas=[];if(!dd.log)dd.log=[]})}
+  else DOMS.forEach(d=>S.domains[d.id]=freshD());
+}
+function save(){localStorage.setItem('vvos_v6',JSON.stringify(S))}
+
+// ═══ DATE UTILS ═══
+function fmtD(iso){if(!iso)return'';const d=new Date(iso),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear()+', '+d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')}
+function todayS(){return new Date().toISOString().split('T')[0]}
+
+// ═══ BUILD UI ═══
+function buildUI(){
+  // sidebar
+  document.getElementById('sb-doms').innerHTML=DOMS.map(d=>`<button class="sb-item" data-p="${d.id}"><div class="sb-dot" style="background:${d.color}"></div>${d.short}<span class="sb-badge" id="bg-${d.id}" style="display:none">0</span></button>`).join('');
+
+  // domain panels
+  document.getElementById('dom-panels').innerHTML=DOMS.map(d=>`
+    <div id="p-${d.id}" class="panel">
+      <div class="topbar"><div>
+        <div class="tb-eyebrow" style="color:${d.hex}">${d.sans}</div>
+        <div class="tb-title"><div class="sb-dot" style="background:${d.color};width:10px;height:10px"></div>${d.name}</div>
+        <div class="tb-sub">${d.desc}</div>
+      </div></div>
+      <div class="content" style="max-width:740px">
+        <div class="dtabs">
+          <button class="dtab active" onclick="dtab('${d.id}','tgt',this)">Targets</button>
+          <button class="dtab" onclick="dtab('${d.id}','tsk',this)">Tasks <span class="dtab-n" id="tn-${d.id}">0</span></button>
+          <button class="dtab" onclick="dtab('${d.id}','idea',this)">Ideas <span class="dtab-n" id="in-${d.id}">0</span></button>
+          <button class="dtab" onclick="dtab('${d.id}','log',this)">Log <span class="dtab-n" id="ln-${d.id}">0</span></button>
+        </div>
+        <!-- TARGETS -->
+        <div class="dpanel active" id="dp-${d.id}-tgt">
+          ${['long','mid','now'].map(t=>{const cl=t==='long'?'tl-l':t==='mid'?'tl-m':'tl-n';const lb=t==='long'?'Long-term (दीर्घकालिक)':t==='mid'?'Mid-term (मध्यकालिक)':'Immediate (तात्कालिक)';return`
+          <div class="tgt-sec"><div class="tgt-head"><div class="tgt-label ${cl}"><div class="tgt-dot"></div>${lb}</div><button class="btn btn-sm btn-ghost" onclick="addTgt('${d.id}','${t}')">+ Add</button></div><div id="tg-${d.id}-${t}"></div></div>`}).join('')}
+        </div>
+        <!-- TASKS -->
+        <div class="dpanel" id="dp-${d.id}-tsk">
+          <div class="add-row">
+            <input type="text" id="ti-${d.id}" placeholder="Add a task..." onkeydown="if(event.key==='Enter')addTask('${d.id}')">
+            <select id="tp-${d.id}"><option value="p2">P2</option><option value="p1">P1</option><option value="p3">P3</option></select>
+            <button class="btn btn-gold btn-sm" onclick="addTask('${d.id}')">Add</button>
+          </div>
+          <div class="task-bar"><div class="task-lbl">Pending</div><div class="task-lbl" id="tc-${d.id}">0</div></div>
+          <div id="tk-${d.id}"></div>
+          <button class="done-tog" id="dt-${d.id}" onclick="togDone('${d.id}')">Show completed ▾</button>
+          <div id="tkd-${d.id}" style="display:none;margin-top:6px"></div>
+        </div>
+        <!-- IDEAS -->
+        <div class="dpanel" id="dp-${d.id}-idea">
+          <div class="add-row"><input type="text" id="ii-${d.id}" placeholder="Dump an idea..." onkeydown="if(event.key==='Enter')addIdea('${d.id}')"><button class="btn btn-gold btn-sm" onclick="addIdea('${d.id}')">Capture</button></div>
+          <div id="id-${d.id}"></div>
+        </div>
+        <!-- LOG -->
+        <div class="dpanel" id="dp-${d.id}-log">
+          <button class="btn btn-gold btn-sm" onclick="addLog('${d.id}')" style="margin-bottom:12px">+ New log entry</button>
+          <div id="lg-${d.id}"></div>
+        </div>
+      </div>
+    </div>`).join('');
+
+  document.querySelectorAll('.sb-item').forEach(b=>b.addEventListener('click',function(){go(this.dataset.p);closeSb()}));
+
+  // shloka
+  const shlokas=[
+    {t:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन',s:'Bhagavad Gita 2.47 — You have right to action alone, never to its fruits.'},
+    {t:'उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः',s:'Chanakya — Tasks succeed through effort, not wishes.'},
+    {t:'योगः कर्मसु कौशलम्',s:'Gita 2.50 — Yoga is excellence in action.'},
+    {t:'विद्या ददाति विनयम्',s:'Subhashita — Knowledge gives humility.'},
+    {t:'धर्मो रक्षति रक्षितः',s:'Manusmriti — Dharma protects those who protect it.'},
+    {t:'सत्यमेव जयते',s:'Mundaka Upanishad — Truth alone triumphs.'},
+    {t:'आत्मानं विद्धि',s:'Upanishads — Know thyself.'}
+  ];
+  const sh=shlokas[new Date().getDay()%shlokas.length];
+  document.getElementById('sb-shloka').textContent=sh.t;
+  document.getElementById('sb-shloka-src').textContent=sh.s;
+}
+
+function dtab(did,tab,el){const p=el.closest('.content');p.querySelectorAll('.dtab').forEach(t=>t.classList.remove('active'));p.querySelectorAll('.dpanel').forEach(p=>p.classList.remove('active'));el.classList.add('active');const dp=document.getElementById('dp-'+did+'-'+tab);if(dp)dp.classList.add('active')}
+
+// ═══ NAV ═══
+let cur='dash';
+function go(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('p-'+id)?.classList.add('active');
+  document.querySelectorAll(`.sb-item[data-p="${id}"]`).forEach(b=>b.classList.add('active'));
+  cur=id;render();
+}
+
+// ═══ MOBILE ═══
+function toggleSb(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('mob-ov').classList.toggle('open')}
+function closeSb(){document.getElementById('sidebar').classList.remove('open');document.getElementById('mob-ov').classList.remove('open')}
+
+// ═══ RENDER ═══
+function render(){renderDash();DOMS.forEach(d=>renderDom(d.id));updBadges()}
+
+function renderDash(){
+  let tp=0,td=0,ti=0,tl=0;
+  DOMS.forEach(d=>{const dd=S.domains[d.id];tp+=dd.tasks.filter(t=>!t.done).length;td+=dd.tasks.filter(t=>t.done).length;ti+=dd.ideas.length;tl+=dd.log.length});
+  document.getElementById('d-stats').innerHTML=`
+    <div class="stat"><div class="stat-v">${tp}</div><div class="stat-l">Pending</div></div>
+    <div class="stat"><div class="stat-v">${td}</div><div class="stat-l">Completed</div></div>
+    <div class="stat"><div class="stat-v">${ti}</div><div class="stat-l">Ideas</div></div>
+    <div class="stat"><div class="stat-v">${tl}</div><div class="stat-l">Log entries</div></div>`;
+
+  // sankalpa
+  const sk=document.getElementById('sankalpa');
+  if(S.sankDate===todayS()&&S.sankalpa)sk.innerText=S.sankalpa;
+
+  // pending across domains (P1 first)
+  let allPending=[];
+  DOMS.forEach(d=>{S.domains[d.id].tasks.filter(t=>!t.done).forEach(t=>allPending.push({...t,did:d.id}))});
+  allPending.sort((a,b)=>{const o={p1:0,p2:1,p3:2};return(o[a.pri]||1)-(o[b.pri]||1)});
+  const pe=document.getElementById('d-pending');
+  pe.innerHTML=allPending.length===0?'<div class="empty"><div class="empty-icon">✓</div>All clear across all domains.</div>':
+    allPending.slice(0,8).map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)"><div class="sb-dot" style="background:${DM[t.did].color};width:6px;height:6px"></div><span class="pri pri-${t.pri||'p2'}" style="font-size:8px">${(t.pri||'P2').toUpperCase()}</span><span style="font-size:12.5px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.text}</span><span style="font-size:10px;color:var(--text3)">${DM[t.did].short}</span></div>`).join('')+(allPending.length>8?`<div style="font-size:11px;color:var(--text3);padding:6px 0">+${allPending.length-8} more</div>`:'');
+
+  // recent ideas
+  let allIdeas=[];
+  DOMS.forEach(d=>{S.domains[d.id].ideas.forEach(i=>allIdeas.push({...i,did:d.id}))});
+  allIdeas.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const ie=document.getElementById('d-ideas');
+  ie.innerHTML=allIdeas.length===0?'<div class="empty"><div class="empty-icon">💡</div>No ideas captured yet.</div>':
+    allIdeas.slice(0,5).map(i=>`<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;opacity:0.5">💡</span><div style="flex:1"><div style="font-size:12.5px;line-height:1.4">${i.text}</div><div style="font-size:10px;color:var(--text3);margin-top:2px">${DM[i.did].short} · ${fmtD(i.date)}</div></div></div>`).join('');
+
+  // domain cards
+  document.getElementById('d-domains').innerHTML=DOMS.map(d=>{
+    const dd=S.domains[d.id],pend=dd.tasks.filter(t=>!t.done);
+    return`<div class="ov-card" onclick="go('${d.id}')"><div class="ov-head"><div class="ov-dot" style="background:${d.color}"></div><div class="ov-name">${d.emoji} ${d.name}</div><div class="ov-nums">${pend.length} tasks · ${dd.ideas.length} ideas</div></div>${pend.length>0?`<div class="ov-tasks">${pend.slice(0,3).map(t=>`<div class="ov-task">${t.text}</div>`).join('')}${pend.length>3?`<div style="font-size:11px;color:var(--text3);padding-left:13px">+${pend.length-3} more</div>`:''}</div>`:`<div class="ov-empty">No pending tasks</div>`}</div>`;
+  }).join('');
+}
+
+function renderDom(did){
+  const dd=S.domains[did];
+  // targets
+  ['long','mid','now'].forEach(tier=>{
+    const el=document.getElementById(`tg-${did}-${tier}`);if(!el)return;
+    const tgts=dd.targets[tier];
+    el.innerHTML=tgts.length===0?'<div class="tgt-empty">No targets set.</div>':
+      tgts.map((t,i)=>`<div class="tgt"><div class="tgt-text" contenteditable="true" data-ph="Type target..." onblur="updTgt('${did}','${tier}',${i},this.innerText)">${t}</div><button class="x-btn" onclick="delTgt('${did}','${tier}',${i})">✕</button></div>`).join('');
+  });
+  // tasks
+  const pend=dd.tasks.filter(t=>!t.done).sort((a,b)=>{const o={p1:0,p2:1,p3:2};return(o[a.pri]||1)-(o[b.pri]||1)});
+  const done=dd.tasks.filter(t=>t.done);
+  document.getElementById(`tc-${did}`).textContent=pend.length+' pending';
+  document.getElementById(`tk-${did}`).innerHTML=pend.length===0?'<div class="empty">All clear.</div>':pend.map(t=>taskH(did,t)).join('');
+  document.getElementById(`tkd-${did}`).innerHTML=done.length===0?'<div style="font-size:12px;color:var(--text3);padding:4px 0">Nothing yet.</div>':done.map(t=>taskH(did,t)).join('');
+  const db=document.getElementById(`dt-${did}`);if(db){const sh=document.getElementById(`tkd-${did}`).style.display!=='none';db.textContent=`${sh?'Hide':'Show'} completed (${done.length}) ${sh?'▴':'▾'}`}
+  // ideas
+  document.getElementById(`id-${did}`).innerHTML=dd.ideas.length===0?'<div class="empty"><div class="empty-icon">💡</div>Start dumping ideas.</div>':
+    dd.ideas.map(i=>`<div class="idea"><div style="font-size:14px;opacity:0.6;margin-top:1px">💡</div><div class="idea-body"><div class="idea-text">${i.text}</div><div class="idea-date">${fmtD(i.date)}</div></div><button class="x-btn" onclick="delIdea('${did}','${i.id}')">✕</button></div>`).join('');
+  // log
+  document.getElementById(`lg-${did}`).innerHTML=dd.log.length===0?'<div class="empty"><div class="empty-icon">📜</div>Record what\'s happening.</div>':
+    dd.log.map(e=>`<div class="log-e"><div class="log-date"><span>${fmtD(e.date)}</span><button class="x-btn" onclick="delLog('${did}','${e.id}')">✕</button></div><div class="log-text" contenteditable="true" onblur="updLog('${did}','${e.id}',this.innerText)">${e.text}</div></div>`).join('');
+  // tab badges
+  const t1=document.getElementById(`tn-${did}`);if(t1)t1.textContent=pend.length;
+  const t2=document.getElementById(`in-${did}`);if(t2)t2.textContent=dd.ideas.length;
+  const t3=document.getElementById(`ln-${did}`);if(t3)t3.textContent=dd.log.length;
+}
+
+function taskH(did,t){
+  const priLabel={p1:'P1 — Critical',p2:'P2 — Important',p3:'P3 — Normal'};
+  return`<div class="task"><button class="task-ck ${t.done?'done':''}" onclick="togTask('${did}','${t.id}')"></button><div class="task-body"><div class="task-txt ${t.done?'done':''}">${t.text}</div><div class="task-meta"><span class="pri pri-${t.pri||'p2'}">${priLabel[t.pri||'p2']}</span></div></div><button class="x-btn" onclick="delTask('${did}','${t.id}')">✕</button></div>`;
+}
+
+function updBadges(){DOMS.forEach(d=>{const c=S.domains[d.id].tasks.filter(t=>!t.done).length;const el=document.getElementById('bg-'+d.id);if(el){if(c>0){el.style.display='inline';el.textContent=c}else el.style.display='none'}})}
+
+// ═══ ACTIONS ═══
+function addTgt(did,tier){S.domains[did].targets[tier].push('');save();renderDom(did);const el=document.getElementById(`tg-${did}-${tier}`);const l=el.querySelectorAll('.tgt-text');if(l.length)l[l.length-1].focus()}
+function updTgt(did,tier,i,text){text=text.trim();if(!text)S.domains[did].targets[tier].splice(i,1);else S.domains[did].targets[tier][i]=text;save();renderDom(did);renderDash()}
+function delTgt(did,tier,i){S.domains[did].targets[tier].splice(i,1);save();renderDom(did);renderDash()}
+
+function addTask(did){const inp=document.getElementById('ti-'+did);const text=inp.value.trim();if(!text)return;const pri=document.getElementById('tp-'+did).value;S.domains[did].tasks.push({id:Date.now()+'',text,done:false,pri});inp.value='';save();render();toast('Task added')}
+function togTask(did,id){const t=S.domains[did].tasks.find(t=>t.id===id);if(t){t.done=!t.done;save();render();if(t.done)toast('✓ Done')}}
+function delTask(did,id){S.domains[did].tasks=S.domains[did].tasks.filter(t=>t.id!==id);save();render()}
+function togDone(did){const el=document.getElementById(`tkd-${did}`);const sh=el.style.display!=='none';el.style.display=sh?'none':'block';const db=document.getElementById(`dt-${did}`);const dn=S.domains[did].tasks.filter(t=>t.done).length;db.textContent=`${sh?'Show':'Hide'} completed (${dn}) ${sh?'▾':'▴'}`}
+
+function addIdea(did){const inp=document.getElementById('ii-'+did);const text=inp.value.trim();if(!text)return;S.domains[did].ideas.unshift({id:Date.now()+'',text,date:new Date().toISOString()});inp.value='';save();render();toast('💡 Idea captured')}
+function delIdea(did,id){S.domains[did].ideas=S.domains[did].ideas.filter(i=>i.id!==id);save();render()}
+
+function addLog(did){S.domains[did].log.unshift({id:Date.now()+'',text:'',date:new Date().toISOString()});save();renderDom(did);const el=document.getElementById('lg-'+did);const f=el.querySelector('.log-text');if(f)f.focus()}
+function updLog(did,id,text){text=text.trim();const e=S.domains[did].log.find(e=>e.id===id);if(e){if(!text)S.domains[did].log=S.domains[did].log.filter(e=>e.id!==id);else e.text=text}save();renderDom(did);renderDash()}
+function delLog(did,id){S.domains[did].log=S.domains[did].log.filter(e=>e.id!==id);save();render()}
+
+function saveSankalpa(){S.sankalpa=document.getElementById('sankalpa').innerText.trim();S.sankDate=todayS();save()}
+
+// ═══ POMODORO ═══
+let pomoTime=25*60,pomoLeft=25*60,pomoRun=false,pomoInt=null;
+function setPomoMode(min,el){pomoTime=min*60;pomoLeft=min*60;pomoRun=false;clearInterval(pomoInt);document.querySelectorAll('.pomo-mode button').forEach(b=>b.classList.remove('active'));el.classList.add('active');updPomo();document.getElementById('pomo-start').textContent='Start';document.getElementById('pomo-status').textContent='Ready'}
+function updPomo(){const m=Math.floor(pomoLeft/60),s=pomoLeft%60;document.getElementById('pomo-display').textContent=m.toString().padStart(2,'0')+':'+s.toString().padStart(2,'0')}
+function pomoToggle(){
+  if(pomoRun){pomoRun=false;clearInterval(pomoInt);document.getElementById('pomo-start').textContent='Resume';document.getElementById('pomo-status').textContent='Paused'}
+  else{pomoRun=true;document.getElementById('pomo-start').textContent='Pause';document.getElementById('pomo-status').textContent='Focusing...';
+    pomoInt=setInterval(()=>{if(pomoLeft<=0){clearInterval(pomoInt);pomoRun=false;document.getElementById('pomo-start').textContent='Start';document.getElementById('pomo-status').textContent='Complete ✓';toast('🔔 Session complete!');try{new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=').play()}catch(e){};return}pomoLeft--;updPomo()},1000)}
+}
+function pomoReset(){pomoLeft=pomoTime;pomoRun=false;clearInterval(pomoInt);updPomo();document.getElementById('pomo-start').textContent='Start';document.getElementById('pomo-status').textContent='Ready'}
+
+// ═══ UTILS ═══
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+
+// ═══ INIT ═══
+function init(){
+  load();buildUI();
+  const h=new Date().getHours();
+  const greets=['Brahma Muhurta','Morning','Afternoon','Evening','Night'];
+  const gi=h<5?0:h<12?1:h<17?2:h<21?3:4;
+  document.getElementById('greet-eyebrow').textContent=['ब्रह्म मुहूर्त','शुभ प्रभात','शुभ अपराह्न','शुभ संध्या','शुभ रात्रि'][gi];
+  document.getElementById('greet-title').textContent=['Rise before the world, Vv.','Good morning, Vv.','Good afternoon, Vv.','Good evening, Vv.','Rest well, Vv.'][gi];
+  render();updPomo();
+}
+init();
+</script>
+</body>
+</html>
